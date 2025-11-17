@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlogKeren Kreatif</title>
+<style>
+/* ===== Reset ===== */
+* {margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif;}
+body {background: linear-gradient(120deg,#89f7fe,#66a6ff); color:#333; transition: all 0.3s;}
+a {text-decoration:none; color:inherit;}
+
+/* ===== Navbar ===== */
+nav {
+    background-color: rgba(0,0,0,0.7);
+    color:#fff;
+    padding: 15px 30px;
+    display:flex; justify-content: space-between; align-items:center;
+    position: sticky; top:0; z-index:1000; border-bottom: 3px solid #00f0ff;
+}
+nav .logo {font-size:1.8em; font-weight:bold; color:#00f0ff;}
+nav ul {list-style:none; display:flex;}
+nav ul li {margin-left:25px; cursor:pointer; position: relative;}
+nav ul li::after {
+    content:""; width:0%; height:2px; background:#00f0ff; position:absolute; bottom:-5px; left:0; transition:0.3s;
+}
+nav ul li:hover::after {width:100%;}
+nav ul li:hover {color:#00f0ff;}
+
+/* ===== Section General ===== */
+section {display:none; padding:40px 20px; min-height: 80vh; opacity:0; transform: translateY(30px); transition: all 0.6s;}
+section.active {display:block; opacity:1; transform: translateY(0);}
+
+/* ===== Cards ===== */
+.card {background:#fff; padding:20px; margin:20px 0; border-radius:15px; box-shadow:0 10px 20px rgba(0,0,0,0.2);}
+.card h2 {margin-bottom:10px; color:#00bfff;}
+
+/* ===== Video ===== */
+.video-container {position: relative; padding-bottom: 56.25%; height:0; overflow:hidden; border-radius:15px; box-shadow:0 10px 20px rgba(0,0,0,0.3);}
+.video-container iframe {position:absolute; top:0; left:0; width:100%; height:100%; border-radius:15px;}
+
+/* ===== Table ===== */
+table {width:100%; border-collapse:collapse; margin-top:15px; border-radius:10px; overflow:hidden;}
+th, td {border:1px solid #00bfff; padding:12px; text-align:left;}
+th {background:#00bfff; color:#fff;}
+
+/* ===== Lists ===== */
+ol, ul {margin:10px 0 20px 20px;}
+ol li, ul li {margin:8px 0; padding:5px 0;}
+
+/* ===== Forms ===== */
+form {max-width:450px; margin:20px auto; padding:20px; background:#fff; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.2);}
+form input {width:100%; padding:12px; margin:8px 0; border:1px solid #ccc; border-radius:8px; transition:0.3s;}
+form input:focus {border-color:#00bfff; outline:none; box-shadow:0 0 5px #00bfff;}
+form input[type="submit"] {background:#00bfff; color:#fff; border:none; cursor:pointer; transition:0.3s;}
+form input[type="submit"]:hover {background:#009adf;}
+
+/* ===== Call Center ===== */
+.callcenter {background:#fff; padding:25px; border-radius:15px; max-width:600px; margin:20px auto; box-shadow:0 10px 20px rgba(0,0,0,0.2);}
+.callcenter p {margin:10px 0; font-size:1.1em;}
+.callcenter span {font-weight:bold; color:#00bfff;}
+
+/* ===== Animasi tambahan ===== */
+@keyframes fadeInUp {0% {opacity:0; transform:translateY(30px);} 100% {opacity:1; transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">BlogKeren</div>
+    <ul>
+        <li onclick="showSection('home')">Beranda</li>
+        <li onclick="showSection('video')">Video</li>
+        <li onclick="showSection('table')">Tabel & List</li>
+        <li onclick="showSection('register')">Register</li>
+        <li onclick="showSection('login')">Login</li>
+        <li onclick="showSection('callcenter')">Call Center</li>
+    </ul>
+</nav>
+
+<!-- Sections -->
+<section id="home" class="active">
+    <div class="card" style="text-align:center;">
+        <h1>Selamat Datang di BlogKeren Kreatif!</h1>
+        <p>Nikmati konten kami yang interaktif dan menarik. Gunakan navigasi di atas untuk menjelajah halaman lainnya.</p>
+    </div>
+</section>
+
+<section id="video">
+    <div class="card">
+        <h2>Video Terbaru</h2>
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/PCc1qDMsgMI?autoplay=1&mute=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+    </div>
+</section>
+
+<section id="table">
+    <div class="card">
+        <h2>Tabel Anggota Blog</h2>
+        <table>
+            <thead>
+                <tr><th>Nama</th><th>Profesi</th><th>Usia</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Alice</td><td>Designer</td><td>25</td></tr>
+                <tr><td>Bob</td><td>Developer</td><td>30</td></tr>
+                <tr><td>Charlie</td><td>Content Creator</td><td>28</td></tr>
+            </tbody>
+        </table>
+
+        <h2>Daftar Kegiatan</h2>
+        <ol>
+            <li>Membuat konten blog</li>
+            <li>Belajar desain</li>
+            <li>Meningkatkan skill coding</li>
+        </ol>
+
+        <h2>Hal yang Disukai</h2>
+        <ul>
+            <li>Membaca artikel inspiratif</li>
+            <li>Menonton tutorial kreatif</li>
+            <li>Berinteraksi dengan komunitas</li>
+        </ul>
+    </div>
+</section>
+
+<section id="register">
+    <div class="card">
+        <h2>Register</h2>
+        <form>
+            <input type="text" placeholder="Nama Lengkap" required>
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Password" required>
+            <input type="submit" value="Daftar">
+        </form>
+    </div>
+</section>
+
+<section id="login">
+    <div class="card">
+        <h2>Login</h2>
+        <form>
+            <input type="email" placeholder="Email" required>
+            <input type="password" placeholder="Password" required>
+            <input type="submit" value="Login">
+        </form>
+    </div>
+</section>
+
+<section id="callcenter">
+    <div class="card callcenter">
+        <h2>Call Center</h2>
+        <p>Hubungi kami di:</p>
+        <p>📞 Telepon: <span>0812-3456-7890</span></p>
+        <p>✉️ Email: <span>support@blogkeren.com</span></p>
+        <p>⏰ Jam Operasional: <span>Senin - Jumat, 09:00 - 17:00</span></p>
+        <p>💬 Atau chat langsung melalui WhatsApp untuk bantuan cepat!</p>
+    </div>
+</section>
+
+<script>
+function showSection(id){
+    const sections = document.querySelectorAll('section');
+    sections.forEach(sec => {
+        sec.classList.remove('active');
+    });
+    document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
